@@ -52,30 +52,30 @@ In addition to the data-fitting loss, the model includes a physics-based penalty
 
 The current implementation penalizes negative values of the predicted solubility derivative with respect to pressure:
 
-\[
-\mathcal{L}\_{physics}
+```math
+\mathcal{L}_{physics}
 =
 \operatorname{mean}
 \left[
 \max\left(0,-\frac{\partial C}{\partial P}\right)^2
 \right]
-\]
+```
 
 The total training loss is:
 
-\[
+```math
 \mathcal{L}_{total}
 =
 \mathcal{L}_{data}
-
-- \lambda*{physics}\mathcal{L}*{physics}
-  \]
++
+\lambda_{physics}\mathcal{L}_{physics}
+```
 
 where:
 
-- \(\mathcal{L}\_{data}\) is the mean squared error (MSE).
-- \(\mathcal{L}\_{physics}\) penalizes negative pressure derivatives.
-- \(\lambda\_{physics}\) controls the contribution of the physics-based penalty.
+- $\mathcal{L}_{data}$ is the mean squared error (MSE).
+- $\mathcal{L}_{physics}$ penalizes negative pressure derivatives.
+- $\lambda_{physics}$ controls the contribution of the physics-based penalty.
 
 This constraint represents a modeling assumption for the pressure regime considered. Its validity and usefulness should be evaluated against experimental behavior and unconstrained baseline models.
 
