@@ -55,10 +55,10 @@ The current implementation penalizes negative values of the predicted solubility
 ```math
 \mathcal{L}_{physics}
 =
-\operatorname{mean}
-\left[
+\mathrm{mean}
+\left(
 \max\left(0,-\frac{\partial C}{\partial P}\right)^2
-\right]
+\right)
 ```
 
 The total training loss is:
